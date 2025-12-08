@@ -1,0 +1,128 @@
+﻿@page "/flowchart"
+
+@namespace TextToFlowchartDiagram
+@implements IDisposable
+
+@using Syncfusion.Blazor.Diagram
+@using Syncfusion.Blazor.Diagram.SymbolPalette
+@using System.Collections.ObjectModel
+@using Syncfusion.Blazor.Navigations
+@using Syncfusion.Blazor.DropDowns
+@using Syncfusion.Blazor.Spinner
+@using Syncfusion.Blazor.Popups
+@using Syncfusion.Blazor.SplitButtons
+@using Syncfusion.Blazor.Inputs
+@using System.Text.RegularExpressions
+@layout LoginLayout
+
+
+<title>Syncfusion - Text To Flow Chart</title>
+
+<div class="control-section p-0 m-0" style="height: calc(100% - 350px); width: 100%">
+    <div class="sb-mobile-palette-bar">
+        <div id="palette-icon" style="float: right;" role="button" @onclick="ShowHideSymbolPalette" class="e-ddb-icons1 e-toggle-palette"></div>
+    </div>
+    <FlowchartDiagramToolbar @ref="ToolbarRef"></FlowchartDiagramToolbar>
+
+    <div class="d-flex w-100" style="height: 700px;"> 
+        <div id="palette-space" class="sb-mobile-palette">
+            <SfSymbolPaletteComponent @ref="@PaletteInstance" Height="700px" SymbolDragPreviewSize="@SymbolPreview" Palettes="@palettes" SymbolHeight="60" SymbolWidth="60" SymbolMargin="@SymbolMargin">
+            </SfSymbolPaletteComponent>
+        </div><div id="diagram-space" class="sb-mobile-diagram" style="flex-grow: 1;"> 
+            <SfDiagramComponent @ref="@Diagram" @bind-Connectors="@connectors" Created="Created" HistoryChanged="@OnHistoryChange" ScrollChanged="ScrollChanged" Height="700px" @bind-Nodes="@nodes" SelectionSettings="@selectionSettings" NodeCreating="OnNodeCreating" ConnectorCreating="OnConnectorCreating" DragDrop="DragDropEvent" @bind-InteractionController="@DiagramTool">
+                <RulerSettings>
+                    <HorizontalRuler></HorizontalRuler>
+                    <VerticalRuler></VerticalRuler>
+                </RulerSettings>
+                <SnapSettings>
+                    <HorizontalGridLines LineColor="#e0e0e0 " LineIntervals="@GridLineIntervals"></HorizontalGridLines>
+                    <VerticalGridLines LineColor="#e0e0e0" LineIntervals="@GridLineIntervals"></VerticalGridLines>
+                </SnapSettings>
+                <PageSettings MultiplePage="true"></PageSettings>
+                <ContextMenuSettings Show="true" ContextMenuItemClicked="@ContextMenuItemClickHandler"></ContextMenuSettings>
+                <Layout Type="LayoutType.Flowchart" @bind-HorizontalSpacing="@HorizontalSpacing" @bind-VerticalSpacing="@VerticalSpacing"></Layout>
+                <SfSpinner @ref="@SpinnerRef" Label="Generating diagram...." Type="@SpinnerType.Bootstrap"> </SfSpinner>
+            </SfDiagramComponent>
+        </div><div class="form-space" style=""> 
+            <div class="card shadow-sm p-4 w-100 h-100"> 
+
+                <h3 class="card-title text-center mb-4">Stage Configuration</h3>
+
+                <div class="mb-3">
+                    <label class="e-control-wrapper">Stage Name</label>
+                    <SfTextBox Placeholder="Enter Stage Name"></SfTextBox>
+                </div>
+
+                <div class="mb-3">
+                    <label class="e-control-wrapper">Transition</label>
+                    <SfDropDownList TValue="string" TItem="string" Placeholder="Select Transition"></SfDropDownList>
+                </div>
+
+                <div class="mb-3">
+                    <label class="e-control-wrapper">Assign Service/Tool</label>
+                    <SfDropDownList TValue="string" TItem="string" Placeholder="Select Service/Tool"></SfDropDownList>
+                </div>
+
+                <div class="mb-3">
+                    <label class="e-control-wrapper">Email Template</label>
+                    <SfTextBox Placeholder="Enter Template Name"></SfTextBox>
+                </div>
+
+                <div class="mb-4 pt-2 border-top">
+                    <label class="form-label fw-bold">File Transfers</label>
+                    <div class="text-secondary small mb-2">
+                        No file transfers configured.
+                    </div>
+                    <a href="#" @onclick:preventDefault>
+                        + Add Configuration
+                    </a>
+                </div>
+
+                <div class="mb-4 pt-2 border-top">
+                    <label class="form-label fw-bold">Advanced Settings</label>
+
+                    <div class="d-flex justify-content-between align-items-center p-2 mb-2 bg-light rounded">
+                        <div class="d-flex align-items-center">
+                            <span class="me-2" style="color:#0d6efd;">📁</span>
+                            File Transfers
+                        </div>
+                        <SfButton Content="Configure" CssClass="e-flat e-primary"></SfButton>
+                    </div>
+
+                    <div class="d-flex justify-content-between align-items-center p-2 bg-light rounded">
+                        <div class="d-flex align-items-center">
+                            <span class="me-2" style="color:#dc3545;">📧</span>
+                            Email Configuration
+                        </div>
+                        <SfButton Content="Configure" CssClass="e-flat e-primary"></SfButton>
+                    </div>
+                </div>
+
+                <div class="d-flex flex-wrap justify-content-between mt-4 gap-2">
+                    <SfButton Content="Group Stages" ContentAlignment="Syncfusion.Blazor.Buttons.ContentAlignment.Left"
+                              IconCss="e-icons e-grouping-icon" CssClass="e-primary"></SfButton>
+
+                    <SfButton Content="Delete Stage" ContentAlignment="Syncfusion.Blazor.Buttons.ContentAlignment.Left"
+                              IconCss="e-icons e-delete" CssClass="e-danger"></SfButton>
+                </div>
+
+                <div class="d-flex justify-content-end mt-3 gap-2">
+                    <SfButton Content="Save" ContentAlignment="Syncfusion.Blazor.Buttons.ContentAlignment.Left"
+                              IconCss="e-icons e-save-icon" CssClass="e-success"></SfButton>
+
+                    <SfButton Content="Cancel" ContentAlignment="Syncfusion.Blazor.Buttons.ContentAlignment.Left"
+                              IconCss="e-icons e-close" CssClass="e-outline"></SfButton>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div style="display: none;visibility: hidden;">
+        <SfUploader @ref="@uploadFiles" ID="UploadFiles" ShowFileList="false" AllowedExtensions="@ExtensionType">
+            <UploaderEvents OnUploadStart="@OnUploadFileSelected"></UploaderEvents>
+            <UploaderAsyncSettings SaveUrl="https://blazor.syncfusion.com/services/production/api/FileUploader/Save"
+                                   RemoveUrl="https://blazor.syncfusion.com/services/production/api/FileUploader/Remove"></UploaderAsyncSettings>
+        </SfUploader>
+    </div>
+</div>
+<FlowchartDiagramOpenAI @ref="DiagramOpenAIRef"></FlowchartDiagramOpenAI>
+
