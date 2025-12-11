@@ -1,20 +1,30 @@
 ﻿@inherits LayoutComponentBase
 
-<div class="page">
-    <div class="sidebar">
-        <NavMenu />
-    </div>
+<div class="flex h-screen overflow-hidden">
+    <!-- Sidebar -->
+    <NavMenu IsCollapsed="@isCollapsed" OnToggle="HandleSidebarToggle" />
 
-    <main>
-        <div class="top-row px-4">
-            <a href="https://learn.microsoft.com/aspnet/core/" target="_blank">About</a>
-        </div>
-
-        <article class="content px-4">
+    <!-- MAIN CONTENT -->
+    <div class="flex-1 transition-all duration-300"
+         style="@($"margin-left:{(isCollapsed ? "4rem" : "14rem")}")">
+        <main class="overflow-y-auto h-full">
+            <!-- HEADER -->
+            <Header />
+            <!-- MAIN PAGE BODY -->
             @Body
-        </article>
-    </main>
+        </main>
+    </div>
 </div>
+
+@code {
+    private bool isCollapsed = false;
+
+    private void HandleSidebarToggle(bool collapsed)
+    {
+        isCollapsed = collapsed;
+    }
+}
+
 
 <div id="blazor-error-ui" data-nosnippet>
     An unhandled error has occurred.

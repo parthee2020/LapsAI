@@ -1,62 +1,156 @@
-﻿<div class="top-row ps-3 navbar navbar-dark">
-    <div class="container-fluid">
-        <a class="navbar-brand" href="">LapsAI</a>
-    </div>
+﻿@using HeroIcons
+@using HeroIcons.Blazor
+@using HeroIcons.Blazor.Outline
+@using HeroIcons.Blazor.Solid
+
+@code {
+
+   [Parameter] public EventCallback<bool> OnSidebarToggle { get; set; }
+
+    private bool IsExpanded = true;          // Desktop expand/collapse
+    private bool IsMobileMenuOpen = false;   // Mobile drawer
+
+    [Parameter] public bool IsCollapsed { get; set; }
+    [Parameter] public EventCallback<bool> OnToggle { get; set; }
+
+    void ToggleExpand()
+    {
+        IsExpanded = !IsExpanded;
+
+        // Notify the layout
+        OnToggle.InvokeAsync(!IsExpanded);
+    }
+    void ToggleMobileMenu() => IsMobileMenuOpen = !IsMobileMenuOpen;
+}
+
+<!-- Mobile Top Bar -->
+<div class="lg:hidden flex items-center justify-between bg-blue-600 text-white px-4 h-14 shadow">
+    <span class="font-semibold">Client Name</span>
+
+    <button @onclick="ToggleMobileMenu" class="p-2">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none"
+             viewBox="0 0 24 24" stroke-width="1.5"
+             stroke="currentColor" class="w-7 h-7">
+            <path stroke-linecap="round" stroke-linejoin="round"
+                  d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
+        </svg>
+    </button>
 </div>
 
-<input type="checkbox" title="Navigation menu" class="navbar-toggler" />
+<!-- Mobile Overlay -->
+@if (IsMobileMenuOpen)
+{
+    <div class="fixed inset-0 bg-black/40 z-40 lg:hidden"
+         @onclick="ToggleMobileMenu"></div>
+}
 
-<div class="nav-scrollable" onclick="document.querySelector('.navbar-toggler').click()">
-    <nav class="nav flex-column">
-        <div class="nav-item px-3">
-            <NavLink class="nav-link" href="home" Match="NavLinkMatch.All">
-                <span class="bi bi-house-door-fill-nav-menu" aria-hidden="true"></span> Home
-            </NavLink>
-        </div>
-
-         <div class="nav-item px-3">
-            <NavLink class="nav-link" href="startLapsAI">
-                <span class="bi bi-plus-square-fill-nav-menu" aria-hidden="true"></span> Start LapsAI
-            </NavLink>
-        </div>
-
-
-        <div class="nav-item px-3">
-            <NavLink class="nav-link" href="WorkflowGeneration">
-                <span class="bi bi-plus-square-fill-nav-menu" aria-hidden="true"></span> Workflow Generation
-            </NavLink>
-        </div>
-
-
-        <div class="nav-item px-3">
-            <NavLink class="nav-link" href="generatespecification">
-                <span class="bi bi-plus-square-fill-nav-menu" aria-hidden="true"></span> Workflow Specification
-            </NavLink>
-        </div>
-
-
-        <div class="nav-item px-3">
-            <NavLink class="nav-link" href="workflowairesult">
-                <span class="bi bi-plus-square-fill-nav-menu" aria-hidden="true"></span> Workflow AI Result
-            </NavLink>
-        </div>
-
-       @*  <div class="nav-item px-3">
-            <NavLink class="nav-link" href="counter">
-                <span class="bi bi-plus-square-fill-nav-menu" aria-hidden="true"></span> Counter
-            </NavLink>
-        </div>
-
-        <div class="nav-item px-3">
-            <NavLink class="nav-link" href="weather">
-                <span class="bi bi-list-nested-nav-menu" aria-hidden="true"></span> Weather
-            </NavLink>
-        </div> *@
-        <div class="nav-item px-3">
-            <NavLink class="nav-link" href="/">
-                <span class="bi bi-door-closed" aria-hidden="true"></span> Logout
-            </NavLink>
-        </div>
+<!-- Main Sidebar -->
+<div class="@SidebarCss">
+    <!-- Desktop Expand/Collapse Button -->
+    <div class="hidden lg:flex justify-end p-2">
+        <button @onclick="ToggleExpand"
+                class="p-2 rounded hover:bg-gray-700 text-white">
+            @if (IsExpanded)
+            {
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none"
+                     viewBox="0 0 24 24" stroke-width="1.5"
+                     stroke="currentColor" class="w-6 h-6">
+                    <path stroke-linecap="round" stroke-linejoin="round"
+                          d="M15.75 19.5L8.25 12l7.5-7.5" />
+                </svg>
+            }
+            else
+            {
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none"
+                     viewBox="0 0 24 24" stroke-width="1.5"
+                     stroke="currentColor" class="w-6 h-6">
+                    <path stroke-linecap="round" stroke-linejoin="round"
+                          d="M8.25 4.5l7.5 7.5-7.5 7.5" />
+                </svg>
+            }
+        </button>
+    </div>
+    <!-- Menu Items -->
+    <!-- Menu Items -->
+    <nav class="mt-4 flex flex-col gap-2">
+        @foreach (var item in MenuItems)
+        {
+            <SidebarItem Title="@item.Title" IsExpanded="@IsExpanded" Url="@item.Url">
+                @item.Icon
+            </SidebarItem>
+        }
     </nav>
 </div>
 
+@code {
+    // Sidebar CSS builder
+    string SidebarCss =>
+        $@"fixed top-0 left-0 h-full bg-gray-900 bg-opacity-100 text-white z-50  shadow-lg
+       transition-all duration-300 ease-in-out
+       {(IsMobileMenuOpen ? "w-56 translate-x-0" : "lg:translate-x-0")}
+       {(IsExpanded ? "lg:w-56" : "lg:w-16")}
+       {(IsMobileMenuOpen ? "" : " -translate-x-full lg:translate-x-0")}";
+
+    // Menu Items using HEROICON SVG
+    List<MenuItem> MenuItems = new()
+    {
+new MenuItem("Home", @<svg xmlns="http://www.w3.org/2000/svg"
+     class="w-6 h-6" fill="none" viewBox="0 0 24 24"
+     stroke-width="1.5" stroke="currentColor">
+    <path stroke-linecap="round" stroke-linejoin="round"
+          d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+</svg>,"/home"),
+
+new MenuItem("Workflow Generation", @<svg xmlns="http://www.w3.org/2000/svg"
+     class="w-6 h-6" fill="none" viewBox="0 0 24 24"
+     stroke-width="1.5" stroke="currentColor">
+    <path stroke-linecap="round" stroke-linejoin="round"
+          d="M12 16V4m0 0l-4 4m4-4l4 4M6 20h12" />
+</svg>, 
+ "/WorkflowGeneration"),
+
+new MenuItem("Workflow Specification", @<svg xmlns="http://www.w3.org/2000/svg"
+     class="w-6 h-6" fill="none" viewBox="0 0 24 24"
+     stroke-width="1.5" stroke="currentColor">
+    <path stroke-linecap="round" stroke-linejoin="round"
+          d="M3 7h18M3 12h18M3 17h18" />
+</svg>,
+"/generatespecification"),
+
+new MenuItem("Workflow AI Result", @<svg xmlns="http://www.w3.org/2000/svg"
+     class="w-6 h-6" fill="none" viewBox="0 0 24 24"
+     stroke-width="1.5" stroke="currentColor">
+    <path stroke-linecap="round" stroke-linejoin="round"
+          d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.104c1.523-.88 3.31.906 2.43 2.43a1.724 1.724 0 001.105 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.104 2.573c.88 1.523-.907 3.31-2.43 2.43a1.724 1.724 0 00-2.572 1.105c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.104c-1.523.88-3.31-.907-2.43-2.43a1.724 1.724 0 00-1.105-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.104-2.573c-.88-1.523.907-3.31 2.43-2.43a1.724 1.724 0 002.573-1.105z" />
+    <path stroke-linecap="round" stroke-linejoin="round"
+          d="M12 8.25a3.75 3.75 0 110 7.5 3.75 3.75 0 010-7.5z" />
+</svg>,
+"/workflowairesult"),
+
+new MenuItem("Weather", @<svg xmlns="http://www.w3.org/2000/svg"
+     class="w-6 h-6" fill="none" viewBox="0 0 24 24"
+     stroke-width="1.5" stroke="currentColor">
+    <path stroke-linecap="round" stroke-linejoin="round"
+          d="M12 8.25a2.25 2.25 0 110 4.5m0 4.5h.008v.008H12v-.008z" />
+    <circle cx="12" cy="12" r="9" stroke="currentColor" />
+</svg>,
+"/Weather"
+    )
+
+    };
+
+    class MenuItem
+    {
+        public string Title { get; }
+        public RenderFragment Icon { get; }
+        public string Url { get; }
+
+
+        public MenuItem(string title, RenderFragment icon, string url)
+        {
+            Title = title;
+            Icon = icon;
+            Url = url;
+        }
+    }
+}

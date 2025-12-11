@@ -3,7 +3,7 @@
 
 @using Syncfusion.Blazor.Cards
 @using Syncfusion.Blazor.Buttons
-@* @layout LoginLayout *@
+@layout MainLayout
 
 <style>
     /* Custom CSS styles */
@@ -52,38 +52,46 @@
         margin-right: 15px;
     }
 </style>
+<!-- UPLOAD CONTAINER -->
+<section class="bg-gradient-to-r from-blue-200 to-blue-50 p-3 pb-10">
+    <!-- Title -->
+    <div class="mb-4 border-b border-gray-300 pb-2">
+        <h2 class="text-md font-bold">Workflow Generation</h2>
+        <p class="text-gray-600 text-xs">Upload your handwritten workflow documents or create from specification</p>
+    </div>
+    <div class="border border-blue-300 rounded-xl w-[50%] mx-auto text-center p-5">
 
+        <div class="mx-auto w-16 h-16 bg-white rounded-full flex items-center justify-center mb-3">
+            <svg xmlns="http://www.w3.org/2000/svg"
+                 class="w-7 h-8 text-black"
+                 fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                      d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M12 12V4m0 0l-4 4m4-4l4 4" />
+            </svg>
+        </div>
+
+        <h3 class="text-lg font-semibold">Upload Documents</h3>
+
+        <p class="text-gray-800 text-sm mt-2">
+            Upload handwritten workflow documents, drawings, or files in various formats
+        </p>
+
+        <div class="flex justify-center gap-6 text-xs text-gray-500 mt-1">
+            <p>• Images (PNG, JPG, PDF)</p>
+            <p>• Documents (Word, Excel, Text)</p>
+            <p>• Transcript files</p>
+        </div>
+
+        <button class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-1 rounded-md mt-4 text-md">Choose Files</button>
+
+        <p class="text-xs text-right mt-2 text-black font-bold">Powered by AI</p>
+    </div>
+</section>
 <div class="page-background">
     <div style="display: grid; grid-template-rows: 1fr auto; min-height: 100vh;">
 
         <div style="overflow-y: auto;">
             <div class="content-padding" style="padding-bottom: 0;">
-
-                <div style="margin-bottom: 25px; padding-top: 10px;">
-                    <h1 style="font-size: 28px; font-weight: bold; color: #1F2937;">Workflow Generation</h1>
-                    <p style="font-size: 14px; color: #6B7280;">Upload documents or generate from a specification.</p>
-                </div>
-
-                <SfCard Class="shadow-card" CssClass="e-card-bordered" style="padding: 20px; border-radius: 12px; margin-bottom: 25px;">
-                    <div class="e-card-content">
-                        <div style="display: flex; align-items: center; margin-bottom: 10px;">
-                            <div class="upload-icon-frame" style="background-color: #EBF5FE; margin-right: 10px;"><span>📄</span></div>
-                            <h2 style="font-size: 18px; font-weight: bold; color: #1F2937;">Upload Documents</h2>
-                        </div>
-
-                        <p style="font-size: 14px; color: #6B7280; margin-bottom: 15px;">Upload handwritten workflows, drawings, or files in various formats.</p>
-
-                        <div class="dashed-border-box">
-                            <div style="text-align: center;">
-                                <p style="font-size: 14px; color: #6B7280; margin-bottom: 10px;">Drag &amp; drop files or</p>
-                                <SfButton Content="Choose Files"
-                                          CssClass="e-primary"
-                                          style="height: 45px; width: 180px; border-radius: 8px; font-size: 16px;">
-                                </SfButton>
-                            </div>
-                        </div>
-                    </div>
-                </SfCard>
 
                 <h2 style="font-size: 20px; font-weight: bold; color: #1F2937; margin-bottom: 15px;">Available Templates</h2>
 
@@ -128,7 +136,7 @@
 @code {
     private void NavigateToNextPage()
     {
-        
+
         NavigationManager.NavigateTo("/generatespecification");
     }
 
