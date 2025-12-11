@@ -5,63 +5,133 @@
 @inject NavigationManager navigationManager
 @layout LoginLayout
 
-<h3>LapsAI Login</h3>
+<section class="h-screen w-full bg-gray-100">
+    <div class="h-full grid grid-cols-1 lg:grid-cols-2">
 
-<section class="vh-100">
-    <div class="container-fluid h-custom">
-        <div class="row d-flex justify-content-center align-items-center h-100">
-            <div class="col-md-9 col-lg-6 col-xl-5">
-               @*  <img src="images/change-bg.png" class="img-fluid" alt="Sample image" /> *@
-                <img src="https://mdbcdn.b-cdn.net/img/Photos/new-templates/bootstrap-login-form/draw2.webp"
-                     class="img-fluid" alt="Sample image">
-                     
+        <!-- Left Section with Background -->
+        <div class="hidden lg:flex relative items-center justify-center text-white">
+
+            <!-- Background -->
+            <img src="images/login_bg.png" class="absolute inset-0 w-full h-full object-cover opacity-90" />
+
+            <div class="relative z-10 p-16">
+                <!-- Logo -->
+                <div class="w-12 h-12 bg-white rounded mb-6"></div>
+
+                <h1 class="text-4xl font-semibold mb-8">Client Name</h1>
+
+                <ul class="space-y-4 text-sm">
+                    <li class="flex items-start gap-3">
+                        <span>
+                            <svg class="w-5 h-5 text-green-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round" />
+                            </svg>
+                        </span> AI-powered workflow generation from documents
+                    </li>
+                    <li class="flex items-start gap-3">
+                        <span>
+                            <svg class="w-5 h-5 text-green-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round" />
+                            </svg>
+                        </span> Intelligent document processing for multiple formats
+                    </li>
+                    <li class="flex items-start gap-3">
+                        <span>
+                            <svg class="w-5 h-5 text-green-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round" />
+                            </svg>
+                        </span> Visual workflow designer with real-time preview
+                    </li>
+                </ul>
+
+
             </div>
-            <div class="col-md-8 col-lg-6 col-xl-4 offset-xl-1">
+            <p class="absolute bottom-6 text-xs opacity-80">
+                © 2025 Lumina Datamatics. All rights reserved.
+            </p>
+        </div>
+
+
+
+        <!-- Right Login Form -->
+        <div class="flex items-center justify-center bg-white px-10">
+            <div class="w-full max-w-md">
+
+                <h2 class="text-3xl font-medium mb-8">Sign in</h2>
                 <form>
-                  
+                    <!-- Email -->
+                    <label class="text-sm font-medium">Email address</label>
+                    <input type="email"
+                           class="mt-1 mb-5 w-full border border-gray-300 rounded-md px-4 py-2"
+                           @bind="Username" placeholder="Enter Username" />
 
-
-                    <!-- Username input -->
-                    <div data-mdb-input-init class="form-outline mb-4">
-                        <label class="form-label" for="form3Example3">Username</label>
-                        <input type="text" id="form3Example3" class="form-control form-control-lg"
-                               @bind="Username" placeholder="Enter Username" />
-                        
-                    </div>
 
                     <!-- Password input -->
-                    <div data-mdb-input-init class="form-outline mb-3">
-                        <label class="form-label" for="form3Example4">Password</label>
-                        <input type="password" id="form3Example4" class="form-control form-control-lg"
-                               @bind="Password" placeholder="Enter Password" />
-                        
+                    <!-- Password -->
+                    <label class="text-sm font-medium">Password</label>
+                    <input type="password"
+                           class="mt-1 w-full border border-gray-300 rounded-lg px-4 py-2"
+                           @bind="Password" placeholder="Enter Password" />
+
+                    <div class="flex justify-between items-center mt-3">
+                        <label class="flex items-center gap-2 text-sm">
+                            <input type="checkbox" class="h-4 w-4" />
+                            Keep me signed in
+                        </label>
+
+                        <a href="#" class="text-sm text-blue-600 hover:underline">
+                            Forgot password?
+                        </a>
                     </div>
 
-                   
+                    <!-- Sign In Button -->
+                    <button class="w-full bg-blue-600 text-white py-2 rounded-md mt-6 font-medium hover:bg-blue-700" @onclick="LoginEntry">
+                        Sign in
+                    </button>
+                    <!-- Divider -->
+                    <div class="flex items-center gap-4 my-6">
+                        <hr class="flex-1 border-gray-300">
+                        <span class="text-sm text-gray-500">Or continue with</span>
+                        <hr class="flex-1 border-gray-300">
+                    </div>
 
-                    <div class="text-center text-lg-start mt-4 pt-2">
-                        <button type="button" @onclick="LoginEntry" data-mdb-button-init data-mdb-ripple-init class="btn btn-primary btn-lg"
-                                style="padding-left: 2.5rem; padding-right: 2.5rem;">
-                            Login
+                    <!-- SSO + Google -->
+                    <div class="grid grid-cols-2 gap-4">
+                        <button class="border rounded-md py-2 flex items-center justify-center gap-2 hover:bg-gray-50">
+                            <span>
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round"
+                                          d="M12 21a9 9 0 100-18 9 9 0 000 18z" />
+                                    <path stroke-linecap="round" stroke-linejoin="round"
+                                          d="M2.458 12C3.732 7.943 7.523 5 12 5s8.268 2.943 9.542 7c-1.274 4.057-5.065 7-9.542 7S3.732 16.057 2.458 12z" />
+                                </svg>
+                            </span> SSO
                         </button>
-                        <p class="small fw-bold mt-2 pt-1 mb-0">
-                            Don't have an account? <a href="#!"
-                                                      class="link-danger">Register</a>
-                        </p>
+                        <button class="border rounded-md py-2 flex items-center justify-center gap-2 hover:bg-gray-50">
+                            <span>
+                                <svg class="w-5 h-5" viewBox="0 0 48 48">
+                                    <path fill="#EA4335" d="M24 9.5c3.94 0 7.04 1.63 9.19 3.01l6.62-6.62C35.23 2.9 29.92 1 24 1c-9.09 0-17.19 5.17-21.1 12.53l7.71 5.98C12.41 13.86 17.68 9.5 24 9.5z" />
+                                    <path fill="#4285F4" d="M46.5 24.5c0-1.45-.11-2.52-.35-3.62H24v7.16h12.94C36.15 33.59 30.82 38 24 38c-7.39 0-13.64-4.97-15.88-11.82l-7.82 6.05C5.47 41.38 13.93 47 24 47c10.94 0 22.5-7.94 22.5-22.5z" />
+                                    <path fill="#FBBC05" d="M8.12 26.18A14.4 14.4 0 0 1 7 21c0-1.81.33-3.55 1.12-5.18L.4 9.8A23.9 23.9 0 0 0 0 21c0 3.87.89 7.53 2.62 10.8l7.5-5.62z" />
+                                    <path fill="#34A853" d="M24 9.5c3.94 0 7.04 1.63 9.19 3.01L39 6.7C35.23 2.9 29.92 1 24 1 14.91 1 6.81 6.17 2.9 13.53l7.71 5.98C12.41 13.86 17.68 9.5 24 9.5z" />
+                                </svg>
+                            </span> Google
+                        </button>
                     </div>
+                    <p class="mt-6  text-center">
+                    <a href="#" class="text-sm text-gray-600  hover:underline">
+
+                        Don't have an account?
+                        </a>
+                    </p>
+
 
                 </form>
             </div>
         </div>
     </div>
-    <div class="d-flex flex-column flex-md-row text-center text-md-start justify-content-between py-4 px-4 px-xl-5 bg-primary" style="margin-top:50px">
-        <!-- Copyright -->
-        <div class="text-white mb-3 mb-md-0">
-            Copyright © 2025. All rights reserved.
-        </div>
-        <!-- Copyright -->
-      
-    </div>
+
+
 </section>
 
 @code {

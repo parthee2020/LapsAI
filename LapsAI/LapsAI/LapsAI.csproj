@@ -49,6 +49,8 @@
     <MauiFont Include="Resources\Fonts\*" />
 
     <MauiAsset Include="Resources\Raw\**" LogicalName="%(RecursiveDir)%(Filename)%(Extension)" />
+	  <MauiAsset Include="..\LapsAI.Shared\wwwroot\**"
+			 LogicalName="wwwroot\%(RecursiveDir)%(Filename)%(Extension)" />
   </ItemGroup>
 
   <!-- Packages (valid for MAUI platforms) -->
@@ -73,5 +75,33 @@
   <ItemGroup>
     <ProjectReference Include="..\LapsAI.Shared\LapsAI.Shared.csproj" />
   </ItemGroup>
+
+  <ItemGroup>
+    <!-- Change Include -> Update to avoid duplicate Content items -->
+    <Content Update="wwwroot\css\tailwind.css">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+
+    <!-- If you previously had explicit includes for images, update them too -->
+    <Content Update="wwwroot\images\**\*">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+  </ItemGroup>
+
+  <PropertyGroup>
+    <EnableDefaultContentItems>false</EnableDefaultContentItems>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Now you must explicitly include files you want -->
+    <Content Include="wwwroot\**\*">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+  </ItemGroup>
+
+  <Target Name="BuildTailwind" BeforeTargets="Build">
+    <Exec WorkingDirectory="$(ProjectDir)" Command="npm ci" ContinueOnError="true" />
+    <Exec WorkingDirectory="$(ProjectDir)" Command="npm run build:css" ContinueOnError="false" />
+  </Target>
 
 </Project>
